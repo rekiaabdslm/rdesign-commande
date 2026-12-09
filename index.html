@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commander chez R Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: accueillant et clair. IDEA: la fiche de commande d'un studio de création.
+   PICTURE: le formulaire lui-même, en une colonne calme, avec le récapitulatif qui se construit.
+   COLOUR and TYPE: bleu nuit #0B1F3F, or #C9A227, Montserrat. LAYOUT: bandeau, formulaire, conditions. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F1EA,#0E1626);--card:light-dark(#FFFFFF,#16213A);--ink:light-dark(#0B1F3F,#EEF1F7);--mut:light-dark(#5A6478,#A9B3C7);--line:light-dark(#E2DED3,#2A3653);--navy:#0B1F3F;--gold:#C9A227;--goldt:light-dark(#8A6C12,#E2C15A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,6vw,56px) max(5vw,16px);text-align:center}
+.hero svg{width:72px;height:72px}
+.hero .bn{font-weight:600;letter-spacing:.28em;color:var(--gold);font-size:14px;margin-top:10px}
+.hero h1{margin:10px 0 8px;font-size:clamp(30px,6vw,44px);line-height:1.08;text-wrap:balance}
+.hero p{margin:0 auto;max-width:520px;color:#C8D0DE}
+form{max-width:640px;margin:-20px auto 0;padding:0 max(4vw,14px) 40px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .s{margin:0 0 8px;font-size:14px;color:var(--mut)}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;font-size:16px;padding:11px 13px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px;margin-top:10px}
+.svc label{margin:0;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;font-weight:500;cursor:pointer}
+.svc input{width:20px;height:20px;min-height:0;accent-color:var(--navy);flex:none}
+.svc label:has(input:checked){border-color:var(--gold);background:light-dark(#FBF6E7,#232B40)}
+details{margin-top:4px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.cg{font-size:14px;color:var(--mut)}.cg li{margin:4px 0}
+.ok{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:12px}.ok input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--navy)}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:14px;background:#1F9D55;color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0}
+.send[aria-disabled=true]{background:#9AA3B2;pointer-events:none}
+.err{color:#B4261A;font-size:14px;min-height:20px;margin-top:8px}
+.small{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+</style>
+<section class="hero">
+<svg viewBox="6 2 196 196" aria-hidden="true"><circle cx="104" cy="100" r="92" fill="none" stroke="#C9A227" stroke-width="6"/><rect x="62" y="52" width="22" height="96" fill="#fff"/><path fill="#fff" fill-rule="evenodd" d="M82 52H118A28 28 0 0 1 118 108H82ZM84 70H116A10 10 0 0 1 116 90H84Z"/><path fill="#C9A227" d="M96 114H120L146 148H122Z"/></svg>
+<div class="bn">R DESIGN</div>
+<h1>Parlez-moi de votre projet</h1>
+<p>Remplissez cette fiche en 2 minutes. Votre demande arrive sur mon WhatsApp et je vous réponds avec un devis.</p>
+</section>
+
+<form id="f" novalidate>
+<div class="card">
+<h2>Vous</h2>
+<label for="nom">Votre nom *</label><input id="nom" autocomplete="name">
+<label for="ent">Nom de l'entreprise ou de la marque *</label><input id="ent" autocomplete="organization">
+<label for="act">Votre activité</label><input id="act" placeholder="Ex. restaurant, boutique de vêtements, salon de beauté">
+<label for="tel">Votre numéro WhatsApp</label><input id="tel" inputmode="tel" autocomplete="tel" placeholder="+227 …">
+</div>
+
+<div class="card">
+<h2>Ce dont vous avez besoin *</h2>
+<p class="s">Plusieurs choix possibles.</p>
+<div class="svc" id="svc"></div>
+</div>
+
+<div class="card">
+<h2>Votre projet</h2>
+<label for="obj">Que voulez-vous obtenir ?</label><textarea id="obj" rows="3" placeholder="Ex. attirer plus de clients, lancer un nouveau produit, recevoir des commandes en ligne…"></textarea>
+<label for="col">Couleurs souhaitées</label><input id="col" placeholder="Ex. vert et doré, ou les couleurs de mon logo">
+<label for="txt">Textes et informations à faire apparaître</label><textarea id="txt" rows="3" placeholder="Nom, slogan, prix, adresse, numéro…"></textarea>
+<label for="ins">Un exemple que vous aimez ?</label><input id="ins" placeholder="Nom d'une page, d'un compte Instagram, d'un site…">
+<label for="del">Pour quand ?</label>
+<select id="del"><option value="">Choisir</option><option>Urgent (moins de 3 jours)</option><option>Dans la semaine</option><option>Dans 2 semaines</option><option>Pas pressé</option></select>
+<label for="bud">Budget prévu</label>
+<select id="bud"><option value="">Choisir</option><option>Moins de 20 000 FCFA</option><option>20 000 à 50 000 FCFA</option><option>50 000 à 150 000 FCFA</option><option>Plus de 150 000 FCFA</option><option>Je ne sais pas encore</option></select>
+<p class="s" style="margin-top:12px">Vous enverrez votre logo, vos photos ou vos documents directement dans la conversation WhatsApp.</p>
+</div>
+
+<div class="card">
+<h2>Conditions de vente</h2>
+<details>
+<summary>Lire les conditions</summary>
+<ul class="cg">
+<li>Un devis gratuit vous est envoyé avant tout travail. Il est valable 15 jours.</li>
+<li>Le travail commence après le paiement d'un acompte de 50 %. Le solde est payé à la livraison.</li>
+<li>Deux séries de corrections sont incluses. Chaque correction en plus coûte 2 000 FCFA.</li>
+<li>Délais indicatifs : 48 h pour un visuel, 1 semaine pour un site d'une page, à partir du moment où vous avez envoyé vos textes et images.</li>
+<li>Conception uniquement : l'impression des supports n'est pas incluse.</li>
+<li>Le nom de domaine et l'hébergement payant d'un site restent à la charge du client.</li>
+<li>Les fichiers finaux sont remis après paiement complet.</li>
+<li>Paiement par MyNita, Amanata, Wave ou espèces.</li>
+</ul>
+</details>
+<label class="ok"><input type="checkbox" id="acc"> J'ai lu et j'accepte les conditions de vente.</label>
+</div>
+
+<a class="send" id="send" href="#" aria-disabled="true">Envoyer ma demande sur WhatsApp</a>
+<div class="err" id="err" role="status"></div>
+<p class="small">WhatsApp : +227 90 19 48 34 · Niamey · Paiement MyNita, Amanata, Wave</p>
+</form>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SVC=["Logo ou Pack Identité","Carte de visite (conception)","Flyer ou affiche (conception)","Kakémono / roll-up (conception)","Stickers et étiquettes (conception)","Modèle de menu modifiable","Modèle de facture ou de devis","Fichier Excel de gestion","Carnet personnalisé","Visuels réseaux sociaux","Vidéo publicitaire","Site web vitrine","Boutique en ligne","Application de commande","Pack Lancement ou Visibilité","Autre"];
+$('svc').innerHTML=SVC.map((s,i)=>`<label><input type="checkbox" value="${i}"> ${s}</label>`).join('');
+const ids=['nom','ent','act','tel','obj','col','txt','ins','del','bud'];
+try{const d=JSON.parse(localStorage.getItem('rd_cmd')||'{}');ids.forEach(k=>{if(d[k])$(k).value=d[k]})}catch(e){}
+function chosen(){return [...$('svc').querySelectorAll('input:checked')].map(c=>SVC[+c.value])}
+function build(){
+ const v=k=>$(k).value.trim();
+ const miss=[];if(!v('nom'))miss.push('votre nom');if(!v('ent'))miss.push("le nom de l'entreprise");if(!chosen().length)miss.push('au moins un service');if(!$('acc').checked)miss.push('l\'accord sur les conditions');
+ const lines=['Bonjour R Design, je souhaite un devis.','',`Nom : ${v('nom')}`,`Entreprise : ${v('ent')}`];
+ if(v('act'))lines.push(`Activité : ${v('act')}`);if(v('tel'))lines.push(`WhatsApp : ${v('tel')}`);
+ lines.push('',`Services : ${chosen().join(', ')}`);
+ [['obj','Objectif'],['col','Couleurs'],['txt','Textes à faire apparaître'],['ins','Exemple aimé'],['del','Délai'],['bud','Budget']].forEach(([k,l])=>{if(v(k))lines.push(`${l} : ${v(k)}`)});
+ lines.push('','J\'accepte les conditions de vente de R Design.');
+ const a=$('send');
+ if(miss.length){a.setAttribute('aria-disabled','true');a.href='#';$('err').textContent='Il manque : '+miss.join(', ')+'.'}
+ else{a.setAttribute('aria-disabled','false');a.href='https://wa.me/22790194834?text='+encodeURIComponent(lines.join('\n'));$('err').textContent=''}
+ try{const d={};ids.forEach(k=>d[k]=$(k).value);localStorage.setItem('rd_cmd',JSON.stringify(d))}catch(e){}
+}
+$('f').addEventListener('input',build);$('f').addEventListener('change',build);
+$('f').addEventListener('submit',e=>e.preventDefault());
+build();$('err').textContent='';
+}
+</script>
+</body>
+</html>
